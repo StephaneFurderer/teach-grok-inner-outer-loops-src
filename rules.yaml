@@ -1,0 +1,33 @@
+# Agent guardrails for teach-grok-inner-outer-loops.
+# Every entry must map to an automated check OR prose with a reason (enforced in tests).
+
+rules:
+  - id: run-verify-before-pr
+    description: Run make verify before opening or updating a pull request.
+    check: make verify
+
+  - id: ruff-lint
+    description: Python style and common bug patterns via Ruff.
+    check: make lint
+
+  - id: mypy-strict
+    description: Strict static typing on src/ and tests/.
+    check: make typecheck
+
+  - id: pytest-suite
+    description: Automated tests including rules governance.
+    check: make test
+
+  - id: synthetic-data-only
+    description: Outer-loop examples use synthetic data; no real user PII or secrets.
+    prose: true
+    prose_reason: Reviewed in AGENTS.md and examples/; not machine-detectable in free text.
+
+  - id: lean-diff
+    description: Prefer small, typed changes; avoid unrelated refactors in inner-loop PRs.
+    prose: true
+    prose_reason: Human review norm; encoded in AGENTS.md workflow section.
+
+  - id: rules-yaml-enforced
+    description: Each rules.yaml entry has check or prose+reason.
+    check: pytest tests/test_rules_enforced.py

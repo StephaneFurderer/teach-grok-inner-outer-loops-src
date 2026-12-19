@@ -1,0 +1,6 @@
+{"kind": "ci_failure", "message": "pytest failed: test_rules_enforced missing mapping", "root_cause_tag": "rules-governance"}
+{"kind": "bug_report", "message": "CLI crashes on empty buffer batch", "root_cause_tag": "cli-edge-cases"}
+{"kind": "feedback", "message": "Lesson 03 should mention proof artifacts", "root_cause_tag": "curriculum-gap"}
+{"kind": "ci_failure", "message": "mypy strict failed in grouper.py", "root_cause_tag": "typing"}
+{"kind": "bug_report", "message": "Duplicate ingest writes two identical lines", "root_cause_tag": "cli-edge-cases"}
+{"kind": "feedback", "message": "Add drill for verification skill", "root_cause_tag": "curriculum-gap"}
