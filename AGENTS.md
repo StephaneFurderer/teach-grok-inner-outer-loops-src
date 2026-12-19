@@ -29,3 +29,8 @@ Buffered JSONL lives under `data/` (gitignored). Batches group by `root_cause_ta
 ## Gardening
 
 Log recurring weeds in `WEEDS.md` during buffered outer-loop passes. Close the loop with a test or lint rule when possible.
+
+## Companion /teach repo
+
+- HTML `/teach` workspace (Pocock-style lessons, mission, glossary, learning records): https://github.com/StephaneFurderer/teach-grok-inner-outer-loops
+- Keep this repo focused on the Signal Buffer app, guardrails, tests, and the poteto markdown lessons (`lessons/01`–`04`, `lessons/drills.md`).
