@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 04 · Buffering and routines</title>
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Lessons</a> · <a href="03-verification-and-proof.html">Previous</a> · Lesson 04</nav>
+  <h1>Buffering and routines</h1>
+  <p>Reactive agents burn tokens fixing the first loud signal. Overlords <strong>buffer</strong>, then batch.</p>
+
+  <h2>Buffer first</h2>
+  <figure>
+    <svg viewBox="0 0 760 230" role="img" aria-labelledby="fig-buffer">
+      <title id="fig-buffer">Three signals enter a JSONL queue, wait for a threshold or schedule, then become one inner-loop task per tag.</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="16" y="18" width="130" height="40" rx="8"/>
+        <rect x="16" y="94" width="130" height="40" rx="8"/>
+        <rect x="16" y="170" width="130" height="40" rx="8"/>
+        <rect x="230" y="94" width="150" height="40" rx="8"/>
+        <rect x="430" y="86" width="150" height="56" rx="8"/>
+        <rect x="620" y="78" width="124" height="72" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow)">
+        <path d="M146 38 C190 38, 190 114, 226 114"/>
+        <line x1="146" y1="114" x2="226" y2="114"/>
+        <path d="M146 190 C190 190, 190 114, 226 114"/>
+        <line x1="380" y1="114" x2="426" y2="114"/>
+        <line x1="580" y1="114" x2="616" y2="114"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="81" y="43">Signal 1</text>
+        <text x="81" y="119">Signal 2</text>
+        <text x="81" y="195">Signal 3</text>
+        <text x="305" y="119">Queue / JSONL</text>
+        <text x="505" y="110">Wait for threshold</text>
+        <text x="505" y="126">or schedule</text>
+        <text x="682" y="108">One inner-loop</text>
+        <text x="682" y="126">task per tag</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. Buffer signals, then emit one inner-loop task per root-cause tag.</figcaption>
+  </figure>
+
+  <p><code>data/signals.jsonl</code> in this repo is that queue. <code>signal-buffer batch</code> is the scheduler's output.</p>
+
+  <h2>Event-driven outer loop</h2>
+  <p>Later you wire real sources (CI webhook, issue label, cron). The shape stays the same:</p>
+
+  <figure>
+    <svg viewBox="0 0 780 220" role="img" aria-labelledby="fig-events">
+      <title id="fig-events">An event is ingested into the buffer. A cron or manual trigger batches the buffer and starts an agent run.</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="16" y="28" width="120" height="44" rx="8"/>
+        <rect x="190" y="28" width="230" height="44" rx="8"/>
+        <rect x="16" y="148" width="150" height="44" rx="8"/>
+        <rect x="220" y="148" width="120" height="44" rx="8"/>
+        <rect x="400" y="148" width="140" height="44" rx="8"/>
+      </g>
+      <ellipse cx="560" cy="50" rx="78" ry="34" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow2)">
+        <line x1="136" y1="50" x2="186" y2="50"/>
+        <line x1="420" y1="50" x2="478" y2="50"/>
+        <line x1="560" y1="84" x2="300" y2="144"/>
+        <line x1="166" y1="170" x2="216" y2="170"/>
+        <line x1="340" y1="170" x2="396" y2="170"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="76" y="55">Event</text>
+        <text x="305" y="55">POST /signals or CLI ingest</text>
+        <text x="560" y="55">buffer</text>
+        <text x="91" y="175">cron or manual</text>
+        <text x="280" y="175">batch</text>
+        <text x="470" y="175">Agent run</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Ingest writes the buffer. A later batch hands grouped work to the agent.</figcaption>
+  </figure>
+
+  <p>The stdlib server is intentionally boring:</p>
+  <pre><code>python -m signal_buffer.http_server --port 8765
+curl -s http://127.0.0.1:8765/health</code></pre>
+
+  <h2>Earn autonomy in stages</h2>
+  <table>
+    <thead><tr><th>Stage</th><th>Outer loop</th><th>Inner loop</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Human files every signal</td><td>Agent only on explicit <code>@</code></td></tr>
+      <tr><td>2</td><td>Buffered <code>WEEDS.md</code> + JSONL</td><td>Agent fixes one tag per PR</td></tr>
+      <tr><td>3</td><td>CI / webhooks ingest</td><td>Agent runs <code>make verify</code> + smoke</td></tr>
+      <tr><td>4</td><td>Scheduled gardening</td><td>Agent proposes rules.yaml updates</td></tr>
+    </tbody>
+  </table>
+  <p>Skipping stages buys fake speed. You merge noise and lose trust.</p>
+  <p>Use <code>WEEDS.md</code> during stage 2. Promote repeating tags to drills in <code>lessons/drills.md</code>.</p>
+  <p class="note">Markdown source: <a href="04-buffering-and-routines.md">04-buffering-and-routines.md</a>.</p>
+</main>
+</body>
+</html>

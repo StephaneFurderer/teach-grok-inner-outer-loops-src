@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 02 · Structure over prose</title>
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Lessons</a> · <a href="01-inner-vs-outer-loop.html">Previous</a> · Lesson 02 · <a href="03-verification-and-proof.html">Next</a></nav>
+  <h1>Structure over prose</h1>
+  <p>Agents love to write essays. Gardens love structure. When you correct the same mistake twice, stop typing and add a check.</p>
+
+  <h2>The promotion ladder</h2>
+  <figure>
+    <svg viewBox="0 0 420 280" role="img" aria-labelledby="fig-ladder">
+      <title id="fig-ladder">A one-off fix in chat becomes a repeat correction, then a lint or type rule, then a test that fails before the fix.</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="70" y="16" width="280" height="42" rx="8"/>
+        <rect x="70" y="86" width="280" height="42" rx="8"/>
+        <rect x="70" y="156" width="280" height="42" rx="8"/>
+        <rect x="70" y="226" width="280" height="42" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow)">
+        <line x1="210" y1="58" x2="210" y2="82"/>
+        <line x1="210" y1="128" x2="210" y2="152"/>
+        <line x1="210" y1="198" x2="210" y2="222"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="210" y="42">One-off fix in chat</text>
+        <text x="210" y="112">Repeat correction</text>
+        <text x="210" y="182">Lint or type rule</text>
+        <text x="210" y="252">Test that fails before the fix</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. Promote a repeated correction until a check owns it.</figcaption>
+  </figure>
+
+  <p>This repo keeps prose thin on purpose:</p>
+  <ul>
+    <li><code>rules.yaml</code> lists what matters.</li>
+    <li><code>tests/test_rules_enforced.py</code> proves every rule is real.</li>
+  </ul>
+  <p>A rule is either:</p>
+  <ul>
+    <li>a <strong><code>check</code></strong> command (<code>make lint</code>, <code>make verify</code>, ...), or</li>
+    <li><strong><code>prose: true</code></strong> with a <code>prose_reason</code> when automation cannot see it (e.g. "no real user data").</li>
+  </ul>
+
+  <figure>
+    <svg viewBox="0 0 720 120" role="img" aria-labelledby="fig-rules">
+      <title id="fig-rules">rules.yaml is checked by test_rules_enforced.py, which keeps CI green.</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="16" y="36" width="150" height="48" rx="8"/>
+        <rect x="250" y="36" width="230" height="48" rx="8"/>
+        <rect x="564" y="36" width="140" height="48" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow2)">
+        <line x1="166" y1="60" x2="246" y2="60"/>
+        <line x1="480" y1="60" x2="560" y2="60"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="91" y="65">rules.yaml</text>
+        <text x="365" y="65">test_rules_enforced.py</text>
+        <text x="634" y="65">CI green</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Every rule in <code>rules.yaml</code> is enforced by a test.</figcaption>
+  </figure>
+
+  <h2>Pruning prose in AGENTS.md</h2>
+  <p><code>AGENTS.md</code> should fit on one screen. If a section grows past that, split it:</p>
+  <ul>
+    <li>Move enforceable text into <code>rules.yaml</code>.</li>
+    <li>Move tutorial text into <code>lessons/</code>.</li>
+    <li>Delete duplicate reminders.</li>
+  </ul>
+
+  <h2>Exercise mindset</h2>
+  <p>When CI catches something new, ask: "Could Ruff, mypy, or pytest own this forever?" If yes, wire it before you merge.</p>
+  <p>Run the governance test:</p>
+  <pre><code>pytest tests/test_rules_enforced.py -v</code></pre>
+  <p class="note">Markdown source: <a href="02-structure-over-prose.md">02-structure-over-prose.md</a>.</p>
+</main>
+</body>
+</html>

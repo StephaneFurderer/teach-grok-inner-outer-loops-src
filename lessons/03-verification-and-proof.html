@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 03 · Verification and proof</title>
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Lessons</a> · <a href="02-structure-over-prose.html">Previous</a> · Lesson 03 · <a href="04-buffering-and-routines.html">Next</a></nav>
+  <h1>Verification and proof</h1>
+  <p>The inner loop's job is not to sound confident. It is to leave <strong>proof</strong> that is faster to review than a raw diff.</p>
+
+  <h2>Self-verifying loop</h2>
+  <figure>
+    <svg viewBox="0 0 760 220" role="img" aria-labelledby="fig-verify-loop">
+      <title id="fig-verify-loop">A code change runs make verify. A pass produces proof. A failure returns to a root-cause fix and then the code change.</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="16" y="86" width="140" height="48" rx="8"/>
+        <rect x="210" y="86" width="140" height="48" rx="8"/>
+        <rect x="430" y="24" width="180" height="48" rx="8"/>
+        <rect x="430" y="148" width="180" height="48" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow)">
+        <line x1="156" y1="110" x2="206" y2="110"/>
+        <path d="M350 100 C390 100, 390 48, 426 48"/>
+        <path d="M350 120 C390 120, 390 172, 426 172"/>
+        <path d="M430 172 C300 172, 200 200, 86 138"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="86" y="115">Code change</text>
+        <text x="280" y="115">make verify</text>
+        <text x="520" y="53">Logs + tests in PR</text>
+        <text x="520" y="177">Fix root cause</text>
+      </g>
+      <g fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12">
+        <text x="372" y="42">pass</text>
+        <text x="372" y="188">fail</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. A change is done only after <code>make verify</code> passes and the proof is in the pull request.</figcaption>
+  </figure>
+
+  <p><code>make verify</code> here means:</p>
+  <ul>
+    <li><code>make lint</code> (Ruff)</li>
+    <li><code>make typecheck</code> (mypy strict)</li>
+    <li><code>make test</code> (pytest, including rules governance)</li>
+  </ul>
+  <p>That stack is your minimum <strong>verification skill</strong> for Python inner loops. Wrap it in a Cursor skill later; the commands stay the same.</p>
+
+  <h2>Proof beats narration</h2>
+  <p>Reviewers skim. Give them:</p>
+  <table>
+    <thead><tr><th>Artifact</th><th>Why it is fast to trust</th></tr></thead>
+    <tbody>
+      <tr><td>CI green on <code>make verify</code></td><td>Reproducible on any machine</td></tr>
+      <tr><td>Pasted command output in the PR</td><td>Shows you ran it locally</td></tr>
+      <tr><td>Focused test for the bug</td><td>States the contract</td></tr>
+    </tbody>
+  </table>
+
+  <figure>
+    <svg viewBox="0 0 720 250" role="img" aria-labelledby="fig-sequence">
+      <title id="fig-sequence">The inner-loop agent runs make verify, receives exit 0 and logs, then attaches the outputs to the pull request.</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="40" y="16" width="160" height="40" rx="8"/>
+        <rect x="280" y="16" width="160" height="40" rx="8"/>
+        <rect x="520" y="16" width="160" height="40" rx="8"/>
+      </g>
+      <g stroke="#d6d3d1" stroke-width="1.5">
+        <line x1="120" y1="56" x2="120" y2="230"/>
+        <line x1="360" y1="56" x2="360" y2="230"/>
+        <line x1="600" y1="56" x2="600" y2="230"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow2)">
+        <line x1="120" y1="100" x2="356" y2="100"/>
+        <line x1="360" y1="145" x2="124" y2="145"/>
+        <line x1="120" y1="190" x2="596" y2="190"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="120" y="41">Inner-loop agent</text>
+        <text x="360" y="41">make verify</text>
+        <text x="600" y="41">Pull request</text>
+      </g>
+      <g fill="#57534e" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">
+        <text x="240" y="92">run locally</text>
+        <text x="240" y="137">exit 0 + logs</text>
+        <text x="360" y="182">attach outputs</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. The agent runs the checks, then puts the proof on the pull request.</figcaption>
+  </figure>
+
+  <p>A diff says what changed. Proof says why it is safe.</p>
+
+  <h2>Smoke the sandbox</h2>
+  <p>After unit tests, touch the real CLI on synthetic data:</p>
+  <pre><code>rm -f data/signals.jsonl
+signal-buffer ingest -f examples/synthetic_signals.jsonl
+signal-buffer batch -o /tmp/batch.json</code></pre>
+  <p>If batch JSON groups by tag, the outer-to-inner handoff still works.</p>
+  <p class="note">Markdown source: <a href="03-verification-and-proof.md">03-verification-and-proof.md</a>.</p>
+</main>
+</body>
+</html>

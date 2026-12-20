@@ -1,5 +1,7 @@
 # Lesson 04: Buffering and routines
 
+Open [04-buffering-and-routines.html](04-buffering-and-routines.html) in the IDE browser to see the diagrams. A browser shows this Markdown file as plain text, so the `mermaid` blocks stay as source here.
+
 Reactive agents burn tokens fixing the first loud signal. Overlords **buffer**, then batch.
 
 ## Buffer first

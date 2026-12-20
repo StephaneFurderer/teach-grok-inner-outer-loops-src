@@ -1,5 +1,7 @@
 # Lesson 03: Verification and proof
 
+Open [03-verification-and-proof.html](03-verification-and-proof.html) in the IDE browser to see the diagrams. A browser shows this Markdown file as plain text, so the `mermaid` blocks stay as source here.
+
 The inner loop's job is not to sound confident. It is to leave **proof** that is faster to review than a raw diff.
 
 ## Self-verifying loop
