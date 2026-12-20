@@ -15,26 +15,10 @@ from signal_buffer.models import Signal
 DEFAULT_BUFFER = Path("data/signals.jsonl")
 
 
-def _ingest_file(buffer: SignalBuffer, source: Path) -> int:
-    count = 0
-    with source.open(encoding="utf-8") as handle:
-        for line in handle:
-            stripped = line.strip()
-            if not stripped:
-                continue
-            payload = json.loads(stripped)
-            if not isinstance(payload, dict):
-                raise ValueError("each JSONL line must be an object")
-            signal = Signal.from_mapping(payload)
-            buffer.append(signal)
-            count += 1
-    return count
-
-
 def cmd_ingest(args: argparse.Namespace) -> int:
     buffer = SignalBuffer(Path(args.buffer))
     if args.file:
-        added = _ingest_file(buffer, Path(args.file))
+        added = buffer.ingest_jsonl_file(Path(args.file))
     else:
         added = 0
         for line in sys.stdin:

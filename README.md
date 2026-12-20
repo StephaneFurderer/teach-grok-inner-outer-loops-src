@@ -31,8 +31,10 @@ cat /tmp/inner-loop-batch.json
 Optional HTTP outer loop (stdlib, no extra runtime deps):
 
 ```bash
-python -m signal_buffer.http_server --port 8765
+python -m signal_buffer.http_server --port 8765   # or: PORT=8765 HOST=127.0.0.1 python -m signal_buffer.http_server
 ```
+
+Then open <http://127.0.0.1:8765/> for the **interactive learning UI**: a clickable two-loop map, a live Signal Buffer playground (seed, inject, clear, inspect batch JSON) and the trust ladder with a "Run inner-loop checks" button that runs real ruff, mypy and pytest. It is a prototype with three layouts; flip between them with the floating bottom bar, the ←/→ keys, or `?variant=A|B|C` (A Loop Map, B Guided Story, C Live Workbench). Keep it on `127.0.0.1`: the page can run the checks on this machine.
 
 ## Layout
 

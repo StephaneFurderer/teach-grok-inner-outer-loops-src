@@ -42,6 +42,21 @@ class SignalBuffer:
                 signals.append(Signal.from_mapping(payload))
         return signals
 
+    def ingest_jsonl_file(self, source: Path) -> int:
+        """Append every JSON object line from ``source``; return how many were added."""
+        count = 0
+        with source.open(encoding="utf-8") as handle:
+            for line in handle:
+                stripped = line.strip()
+                if not stripped:
+                    continue
+                payload = json.loads(stripped)
+                if not isinstance(payload, dict):
+                    raise ValueError("each JSONL line must be an object")
+                self.append(Signal.from_mapping(payload))
+                count += 1
+        return count
+
     def clear(self) -> None:
         if self._path.exists():
             self._path.unlink()
