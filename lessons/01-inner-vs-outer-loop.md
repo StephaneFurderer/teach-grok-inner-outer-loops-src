@@ -1,5 +1,7 @@
 # Lesson 01: Inner vs outer loop
 
+Open [01-inner-vs-outer-loop.html](01-inner-vs-outer-loop.html) in the IDE browser to see the diagrams. A browser shows this Markdown file as plain text, so the `mermaid` blocks stay as source here.
+
 You are training a **baby overlord**: a small stack that watches the world, buffers noise, and only then lets a coding agent touch the repo.
 
 ## Two clocks

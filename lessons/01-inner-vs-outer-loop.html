@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 01 · Inner vs outer loop</title>
+  <link rel="stylesheet" href="lesson.css">
+</head>
+<body>
+<main>
+  <nav><a href="index.html">Lessons</a> · Lesson 01 · <a href="02-structure-over-prose.html">Next</a></nav>
+  <h1>Inner vs outer loop</h1>
+  <p>You are training a <strong>baby overlord</strong>: a small stack that watches the world, buffers noise, and only then lets a coding agent touch the repo.</p>
+
+  <h2>Two clocks</h2>
+  <p>The <strong>inner loop</strong> is the edit-compile-test cycle inside one task. It is fast. It trusts the snapshot on disk: files, tests, types.</p>
+  <p>The <strong>outer loop</strong> is everything that arrives while you are not in the editor: CI red, bug reports, feedback, cron jobs. It is live. It can lie, duplicate, or contradict yesterday's snapshot.</p>
+
+  <figure>
+    <svg viewBox="0 0 860 120" role="img" aria-labelledby="fig-two-clocks">
+      <title id="fig-two-clocks">Outer loop signals flow into a buffer, then an inner loop agent, then the repo snapshot, then make verify.</title>
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="8" y="36" width="148" height="48" rx="8"/>
+        <rect x="188" y="36" width="100" height="48" rx="8"/>
+        <rect x="320" y="36" width="148" height="48" rx="8"/>
+        <rect x="500" y="36" width="132" height="48" rx="8"/>
+        <rect x="664" y="36" width="120" height="48" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow)">
+        <line x1="156" y1="60" x2="184" y2="60"/>
+        <line x1="288" y1="60" x2="316" y2="60"/>
+        <line x1="468" y1="60" x2="496" y2="60"/>
+        <line x1="632" y1="60" x2="660" y2="60"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="82" y="65">Outer loop signals</text>
+        <text x="238" y="65">Buffer</text>
+        <text x="394" y="65">Inner loop agent</text>
+        <text x="566" y="65">Repo snapshot</text>
+        <text x="724" y="65">make verify</text>
+      </g>
+    </svg>
+    <figcaption>Figure 1. The outer loop feeds a buffer. The inner loop edits a trusted snapshot and stops at <code>make verify</code>.</figcaption>
+  </figure>
+
+  <p>Trust hierarchy for this repo:</p>
+  <ol>
+    <li>Failing <code>make verify</code> beats any chat claim of "it works."</li>
+    <li>A test you add beats a paragraph in <code>AGENTS.md</code>.</li>
+    <li><code>AGENTS.md</code> beats a one-off instruction from last week.</li>
+  </ol>
+
+  <h2>What this repo models</h2>
+  <p><code>signal-buffer</code> pretends to be the outer loop's inbox. Synthetic signals land in JSONL. You group them by <code>root_cause_tag</code> before you spawn an inner-loop fix.</p>
+
+  <figure>
+    <svg viewBox="0 0 720 220" role="img" aria-labelledby="fig-inbox">
+      <title id="fig-inbox">CI failure, bug report, and feedback flow into ingest, which writes signals.jsonl.</title>
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="16" y="18" width="150" height="42" rx="8"/>
+        <rect x="16" y="88" width="150" height="42" rx="8"/>
+        <rect x="16" y="158" width="150" height="42" rx="8"/>
+        <rect x="280" y="88" width="140" height="42" rx="8"/>
+      </g>
+      <ellipse cx="560" cy="109" rx="92" ry="42" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow2)">
+        <path d="M166 39 C220 39, 230 109, 276 109"/>
+        <line x1="166" y1="109" x2="276" y2="109"/>
+        <path d="M166 179 C220 179, 230 109, 276 109"/>
+        <line x1="420" y1="109" x2="464" y2="109"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" text-anchor="middle">
+        <text x="91" y="44">CI failure</text>
+        <text x="91" y="114">Bug report</text>
+        <text x="91" y="184">Feedback</text>
+        <text x="350" y="114">ingest</text>
+        <text x="560" y="114">signals.jsonl</text>
+      </g>
+    </svg>
+    <figcaption>Figure 2. Synthetic outer-loop signals are ingested into the JSONL buffer.</figcaption>
+  </figure>
+
+  <p>Next diagram adds the handoff:</p>
+
+  <figure>
+    <svg viewBox="0 0 860 120" role="img" aria-labelledby="fig-handoff">
+      <title id="fig-handoff">signals.jsonl is grouped by root cause tag into batch.json, handed to an inner-loop coding agent, which opens a pull request after make verify.</title>
+      <defs>
+        <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#57534e"/>
+        </marker>
+      </defs>
+      <ellipse cx="78" cy="60" rx="70" ry="36" fill="#ffffff" stroke="#0f766e" stroke-width="1.5"/>
+      <g fill="#ffffff" stroke="#0f766e" stroke-width="1.5">
+        <rect x="176" y="36" width="168" height="48" rx="8"/>
+        <rect x="372" y="36" width="112" height="48" rx="8"/>
+        <rect x="512" y="36" width="168" height="48" rx="8"/>
+        <rect x="708" y="36" width="140" height="48" rx="8"/>
+      </g>
+      <g fill="none" stroke="#57534e" stroke-width="1.4" marker-end="url(#arrow3)">
+        <line x1="148" y1="60" x2="172" y2="60"/>
+        <line x1="344" y1="60" x2="368" y2="60"/>
+        <line x1="484" y1="60" x2="508" y2="60"/>
+        <line x1="680" y1="60" x2="704" y2="60"/>
+      </g>
+      <g fill="#1c1917" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" text-anchor="middle">
+        <text x="78" y="64">signals.jsonl</text>
+        <text x="260" y="64">group by root_cause_tag</text>
+        <text x="428" y="64">batch.json</text>
+        <text x="596" y="58">Inner-loop</text>
+        <text x="596" y="74">coding agent</text>
+        <text x="778" y="64">PR + make verify</text>
+      </g>
+    </svg>
+    <figcaption>Figure 3. One batch group becomes one inner-loop task.</figcaption>
+  </figure>
+
+  <h2>Try it</h2>
+  <pre><code>pip install -e ".[dev]"
+signal-buffer ingest -f examples/synthetic_signals.jsonl
+signal-buffer batch</code></pre>
+  <p>Read the batch JSON aloud. Each group is one inner-loop mission, not six twitchy commits.</p>
+  <p class="note">Markdown source: <a href="01-inner-vs-outer-loop.md">01-inner-vs-outer-loop.md</a>. The IDE browser shows that file as plain text, so the diagrams live on this page.</p>
+</main>
+</body>
+</html>

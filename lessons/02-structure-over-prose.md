@@ -1,5 +1,7 @@
 # Lesson 02: Structure over prose
 
+Open [02-structure-over-prose.html](02-structure-over-prose.html) in the IDE browser to see the diagrams. A browser shows this Markdown file as plain text, so the `mermaid` blocks stay as source here.
+
 Agents love to write essays. Gardens love structure. When you correct the same mistake twice, stop typing and add a check.
 
 ## The promotion ladder

@@ -38,7 +38,7 @@ python -m signal_buffer.http_server --port 8765
 
 ```
 src/signal_buffer/   CLI + JSONL buffer + grouping + stdlib HTTP
-lessons/             poteto markdown /teach curriculum
+lessons/             poteto markdown /teach curriculum, plus HTML pages for the IDE browser
 rules.yaml           Machine-checkable agent rules
 AGENTS.md            Short inner-loop map (read this first if you are an agent)
 WEEDS.md             Buffered gardening log template
@@ -55,6 +55,14 @@ make verify     # all of the above
 ```
 
 Agents: read `AGENTS.md` before editing. Humans: start at `lessons/01-inner-vs-outer-loop.md`.
+
+To see the lesson diagrams in the IDE browser, open the HTML pages. A browser shows a `.md` file as plain text, so Mermaid stays as source there.
+
+```bash
+open lessons/01-inner-vs-outer-loop.html
+```
+
+Start at [`lessons/index.html`](lessons/index.html) for the four diagram pages.
 
 ## License
 
