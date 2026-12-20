@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
@@ -19,6 +20,23 @@ from signal_buffer.web_assets import read_asset, repo_root_from_module
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
+
+
+def resolve_listen_address(
+    *,
+    host: str | None = None,
+    port: int | None = None,
+) -> tuple[str, int]:
+    """CLI flags override env; PORT set without --host binds 0.0.0.0 for hosted deploys."""
+    if port is None:
+        port = int(os.environ.get("PORT", str(DEFAULT_PORT)))
+    if host is not None:
+        return host, port
+    if "HOST" in os.environ:
+        return os.environ["HOST"], port
+    if "PORT" in os.environ:
+        return "0.0.0.0", port
+    return DEFAULT_HOST, port
 
 
 class SignalHandler(BaseHTTPRequestHandler):
@@ -168,11 +186,21 @@ def main() -> None:
     import argparse
 
     parser = argparse.ArgumentParser(description="Run Signal Buffer HTTP server (stdlib).")
-    parser.add_argument("--host", default=DEFAULT_HOST)
-    parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument(
+        "--host",
+        default=None,
+        help=f"Bind address (default: {DEFAULT_HOST}, or 0.0.0.0 when PORT is set)",
+    )
+    parser.add_argument(
+        "--port",
+        type=int,
+        default=None,
+        help=f"Listen port (default: PORT env or {DEFAULT_PORT})",
+    )
     parser.add_argument("--buffer", default="data/signals.jsonl")
     args = parser.parse_args()
-    serve(args.host, args.port, Path(args.buffer))
+    bind_host, bind_port = resolve_listen_address(host=args.host, port=args.port)
+    serve(bind_host, bind_port, Path(args.buffer))
 
 
 if __name__ == "__main__":

@@ -10,8 +10,25 @@ from http.server import HTTPServer
 from pathlib import Path
 from typing import Any
 
-from signal_buffer.http_server import SignalHandler
+import pytest
+
+from signal_buffer.http_server import SignalHandler, resolve_listen_address
 from signal_buffer.web_assets import repo_root_from_module
+
+
+def test_resolve_listen_address_defaults(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("PORT", raising=False)
+    monkeypatch.delenv("HOST", raising=False)
+    assert resolve_listen_address() == ("127.0.0.1", 8765)
+    assert resolve_listen_address(port=9000) == ("127.0.0.1", 9000)
+    assert resolve_listen_address(host="0.0.0.0", port=8765) == ("0.0.0.0", 8765)
+
+
+def test_resolve_listen_address_port_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PORT", "8080")
+    monkeypatch.delenv("HOST", raising=False)
+    assert resolve_listen_address() == ("0.0.0.0", 8080)
+    assert resolve_listen_address(host="127.0.0.1") == ("127.0.0.1", 8080)
 
 
 def _start_server(tmp_path: Path) -> tuple[HTTPServer, threading.Thread, int]:
