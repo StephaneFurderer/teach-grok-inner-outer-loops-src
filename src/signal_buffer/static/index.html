@@ -1,127 +1,32 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  PROTOTYPE (throwaway, Matt Pocock `prototype` skill, UI branch, sub-shape B).
+  Plan: Three variants of the Signal Buffer learning UI, switchable via ?variant=, on the / route.
+  Question: what should this UI look like so Furdy can understand the inner vs outer loop
+  concepts at a glance?
+    A = Loop Map      (spatial canvas + inspector; the diagram is the hub)
+    B = Guided Story  (one chapter at a time; narrative wizard)
+    C = Live Workbench (three live data lanes; diagram shrinks to a header strip)
+    D = Loop Workbench (A + C: the live lanes run under the loop map, which animates and
+        narrates each step as signals move; default)
+  Pick a winner, steal bits from the others, then delete the losers and the switcher.
+-->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Signal Buffer — Inner &amp; Outer Loops</title>
-    <link rel="stylesheet" href="/assets/styles.css" />
+    <title>Signal Buffer · inner vs outer loop (prototype)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="stylesheet" href="/static/prototype.css" />
   </head>
   <body>
-    <header>
-      <h1>
-        <span class="badge badge-outer">Outer</span
-        ><span class="badge badge-inner">Inner</span> Signal Buffer
-      </h1>
-      <p>
-        Buffer live synthetic signals, group by <code>root_cause_tag</code>, and hand clean batches
-        to an inner-loop agent — with <code>make verify</code> and <code>rules.yaml</code> as
-        guardrails. All data below is live from this server.
-      </p>
-    </header>
-
-    <main>
-      <section id="section-flow">
-        <h2>Two-loop visual map</h2>
-        <p style="color: var(--muted); font-size: 0.9rem; margin: 0 0 0.75rem">
-          Click any step to see what it does and which repo file implements it.
-        </p>
-        <div class="panel">
-          <div class="flow-wrap">
-            <div class="flow-column">
-              <h3>Outer loop</h3>
-              <div class="flow-nodes" id="flow-outer"></div>
-            </div>
-            <div class="flow-bridge" aria-hidden="true">→</div>
-            <div class="flow-column">
-              <h3>Inner loop</h3>
-              <div class="flow-nodes" id="flow-inner"></div>
-            </div>
-          </div>
-          <div class="node-detail" id="node-detail"></div>
-        </div>
-      </section>
-
-      <section id="section-playground">
-        <h2>Live signal buffer playground</h2>
-        <div class="panel">
-          <div class="toolbar">
-            <button type="button" class="primary" id="btn-seed">Seed synthetic examples</button>
-            <button type="button" id="btn-refresh">Refresh</button>
-            <button type="button" class="danger" id="btn-clear">Clear buffer</button>
-          </div>
-
-          <form class="signal-form" id="signal-form" onsubmit="return false">
-            <label>
-              Kind
-              <select id="sig-kind">
-                <option value="bug_report">bug_report</option>
-                <option value="ci_failure">ci_failure</option>
-                <option value="feedback">feedback</option>
-              </select>
-            </label>
-            <label>
-              root_cause_tag
-              <input id="sig-tag" type="text" placeholder="e.g. typing" value="demo-tag" />
-            </label>
-            <label style="grid-column: span 2">
-              Message
-              <input
-                id="sig-message"
-                type="text"
-                placeholder="Describe the synthetic signal…"
-              />
-            </label>
-            <button type="button" class="primary" id="btn-add">Add signal</button>
-          </form>
-
-          <div class="grid-two">
-            <div>
-              <h3 style="font-size: 0.85rem; margin: 0 0 0.5rem; color: var(--muted)">
-                Buffered signals
-              </h3>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Kind</th>
-                    <th>Tag</th>
-                    <th>Message</th>
-                    <th>Id</th>
-                  </tr>
-                </thead>
-                <tbody id="signals-body"></tbody>
-              </table>
-            </div>
-            <div>
-              <h3 style="font-size: 0.85rem; margin: 0 0 0.5rem; color: var(--muted)">
-                Root-cause batches (inner-loop tasks)
-              </h3>
-              <div id="batches-list"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="section-guardrails">
-        <h2>Trust ladder &amp; guardrails</h2>
-        <div class="panel">
-          <p style="margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--muted)">
-            Lauren Tan's trust ladder mapped to this repo. Rules load live from
-            <code>rules.yaml</code>.
-          </p>
-          <div class="ladder" id="trust-ladder"></div>
-          <h3 style="font-size: 0.85rem; margin: 1rem 0 0.5rem">rules.yaml entries</h3>
-          <ul class="rules-list" id="rules-entries"></ul>
-          <div class="toolbar" style="margin-top: 1rem">
-            <button type="button" class="primary" id="btn-verify">Run inner-loop checks</button>
-          </div>
-          <pre class="verify-output" id="verify-output">
-Click "Run inner-loop checks" to execute ruff, mypy, and pytest against this repo.</pre
-          >
-        </div>
-      </section>
-    </main>
-
-    <div id="toast" role="status"></div>
-    <script src="/assets/app.js"></script>
+    <main id="app"></main>
+    <noscript>This learning UI needs JavaScript. The JSON API is at /api/signals.</noscript>
+    <script src="/static/shared.js"></script>
+    <script src="/static/variant-a-loop-map.js"></script>
+    <script src="/static/variant-b-guided-story.js"></script>
+    <script src="/static/variant-c-live-workbench.js"></script>
+    <script src="/static/variant-d-loop-workbench.js"></script>
+    <script src="/static/prototype-switcher.js"></script>
   </body>
 </html>
