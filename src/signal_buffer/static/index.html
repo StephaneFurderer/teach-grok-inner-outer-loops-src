@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  PROTOTYPE (throwaway, Matt Pocock `prototype` skill, UI branch, sub-shape B).
+  Plan: Three variants of the Signal Buffer learning UI, switchable via ?variant=, on the / route.
+  Question: what should this UI look like so Furdy can understand the inner vs outer loop
+  concepts at a glance?
+    A = Loop Map      (spatial canvas + inspector; the diagram is the hub)
+    B = Guided Story  (one chapter at a time; narrative wizard)
+    C = Live Workbench (three live data lanes; diagram shrinks to a header strip)
+  Pick a winner, steal bits from the others, then delete the losers and the switcher.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signal Buffer · inner vs outer loop (prototype)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="stylesheet" href="/static/prototype.css" />
+  </head>
+  <body>
+    <main id="app"></main>
+    <noscript>This learning UI needs JavaScript. The JSON API is at /api/signals.</noscript>
+    <script src="/static/shared.js"></script>
+    <script src="/static/variant-a-loop-map.js"></script>
+    <script src="/static/variant-b-guided-story.js"></script>
+    <script src="/static/variant-c-live-workbench.js"></script>
+    <script src="/static/prototype-switcher.js"></script>
+  </body>
+</html>
