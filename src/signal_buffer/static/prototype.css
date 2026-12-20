@@ -408,3 +408,62 @@ button, input, select { font: inherit; color: inherit; }
 @media (max-width: 1100px) {
   .vc-lanes { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* =====================================================================
+   Variant D · Loop Workbench (A's map + narration on top, C's lanes below)
+   Reuses .va-* map atoms and .vc-* lane atoms; only the glue and motion live here.
+   ===================================================================== */
+.variant-d { background: #eef0f3; }
+.vd { padding: 1rem 1.25rem 0; }
+.vd-head { margin-bottom: 0.9rem; }
+.vd-head h1 { font-size: 1.35rem; }
+.vd-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(280px, 30vw, 380px)); gap: 1rem; margin-bottom: 1rem; align-items: stretch; }
+.vd-mapcard { padding: 0.5rem 0.75rem; display: flex; align-items: center; justify-content: center; }
+.vd-map { width: 100%; height: auto; max-height: 46vh; display: block; }
+.vd-halo { fill: none; stroke: transparent; stroke-width: 4; }
+.vd-station.is-related .vd-halo { stroke: color-mix(in srgb, var(--ink) 25%, transparent); }
+.vd-station.is-active.va-station--outer .va-node { fill: var(--outer-strong); }
+.vd-station.is-active.va-station--inner .va-node { fill: var(--inner); }
+.vd-station.is-active .va-node-num { fill: #fff; }
+.vd-station.is-active .vd-halo { stroke: var(--ink); animation: vd-pulse 1.2s ease-in-out infinite; }
+.vd-station.is-running .vd-halo { stroke: var(--inner); stroke-dasharray: 6 6; animation: vd-spin 1.4s linear infinite; transform-box: fill-box; transform-origin: center; }
+.vd-token { stroke: #fff; stroke-width: 2; pointer-events: none; }
+.vd-token--bug_report { fill: var(--bug); }
+.vd-token--ci_failure { fill: var(--ci); }
+.vd-token--feedback { fill: var(--fb); }
+.vd-token--task { fill: var(--inner); }
+.vd-token.is-pass { fill: var(--pass); }
+.vd-token.is-fail { fill: var(--fail); }
+@keyframes vd-pulse { 50% { stroke-opacity: 0.25; } }
+@keyframes vd-spin { to { transform: rotate(360deg); } }
+
+.vd-narr { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.3rem; max-height: calc(46vh + 1rem); overflow: auto; }
+.vd-narr__top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.4rem; }
+.vd-narr__title { font-size: 1.3rem; }
+.vd-narr__now { margin: 0.2rem 0 0; font-weight: 600; color: var(--ink); background: #f7f7f5; border-radius: 10px; padding: 0.55rem 0.75rem; }
+.vd-narr__detail p { margin: 0.15rem 0; color: var(--ink-2); font-size: 0.92rem; }
+.vd-narr__detail .va-sec__title { margin: 0.8rem 0 0.2rem; }
+.vd-narr__next { margin: 0.6rem 0 0; color: var(--inner); font-weight: 600; font-size: 0.9rem; }
+.vd-narr__next:empty { display: none; }
+.vd-replay { padding: 0.35rem 0.8rem; font-size: 0.82rem; }
+.vd-progress { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.3rem; align-items: center; }
+.vd-progress li:nth-child(6) { margin-left: 0.6rem; }
+.vd-progress__dot { width: 0.85rem; height: 0.85rem; border-radius: 50%; border: 2px solid; background: #fff; padding: 0; cursor: pointer; }
+.vd-progress__dot--outer { border-color: var(--outer-strong); }
+.vd-progress__dot--inner { border-color: var(--inner); }
+.vd-progress__dot--outer.is-active { background: var(--outer-strong); }
+.vd-progress__dot--inner.is-active { background: var(--inner); }
+
+.variant-d .vc-lane { transition: box-shadow 0.25s; }
+.vd-scroll { max-height: 34vh; }
+.vd-json { max-height: 26vh; }
+.vd-new td { animation: vd-flash 2.5s ease-out; }
+@keyframes vd-flash { from { background: var(--outer-soft); } to { background: transparent; } }
+
+@media (max-width: 860px) {
+  .vd-top { grid-template-columns: minmax(0, 1fr); }
+  .vd-narr { max-height: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vd-station.is-active .vd-halo, .vd-station.is-running .vd-halo, .vd-new td { animation: none; }
+}

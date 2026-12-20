@@ -91,7 +91,7 @@ def test_unknown_routes_404(base_url: str) -> None:
 
 
 def test_index_serves_prototype_page(base_url: str) -> None:
-    for path in ("/", "/?variant=B"):
+    for path in ("/", "/?variant=B", "/?variant=D"):
         with urllib.request.urlopen(base_url + path) as resp:
             assert resp.status == 200
             assert resp.headers["Content-Type"].startswith("text/html")
@@ -105,6 +105,7 @@ def test_index_serves_prototype_page(base_url: str) -> None:
             "/static/variant-a-loop-map.js",
             "/static/variant-b-guided-story.js",
             "/static/variant-c-live-workbench.js",
+            "/static/variant-d-loop-workbench.js",
             "/static/prototype-switcher.js",
         ):
             assert asset in html
@@ -118,6 +119,7 @@ def test_index_serves_prototype_page(base_url: str) -> None:
         ("/static/variant-a-loop-map.js", "text/javascript", "SB.variants.A"),
         ("/static/variant-b-guided-story.js", "text/javascript", "SB.variants.B"),
         ("/static/variant-c-live-workbench.js", "text/javascript", "SB.variants.C"),
+        ("/static/variant-d-loop-workbench.js", "text/javascript", "SB.variants.D"),
         ("/static/prototype-switcher.js", "text/javascript", "history.replaceState"),
         ("/favicon.ico", "image/svg+xml", "<svg"),
     ],
