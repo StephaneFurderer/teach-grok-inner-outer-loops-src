@@ -47,6 +47,7 @@ flowchart TB
 ## Try it
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"
 signal-buffer ingest -f examples/synthetic_signals.jsonl
 signal-buffer batch
