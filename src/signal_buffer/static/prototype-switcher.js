@@ -1,6 +1,6 @@
 /*
  * PROTOTYPE switcher: floating bottom-centre bar that flips between variants on the same
- * route via ?variant=A|B|C (default A). Arrows and ←/→ keys cycle; the URL updates with
+ * route via ?variant=A|B|C|D (default D). Arrows and ←/→ keys cycle; the URL updates with
  * history.replaceState so a variant is shareable and survives reload.
  * Delete this file (and the losing variants) once a winner is picked.
  */
@@ -12,8 +12,8 @@
   let current = null;
 
   function initialKey() {
-    const raw = (new URLSearchParams(window.location.search).get("variant") || "A").toUpperCase();
-    return KEYS.includes(raw) ? raw : KEYS[0];
+    const raw = (new URLSearchParams(window.location.search).get("variant") || "D").toUpperCase();
+    return KEYS.includes(raw) ? raw : "D";
   }
 
   const label = h("span", { class: "proto-switcher__label", "aria-live": "polite" });
