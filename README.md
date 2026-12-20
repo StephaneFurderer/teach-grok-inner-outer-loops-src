@@ -34,6 +34,9 @@ Optional HTTP outer loop (stdlib, no extra runtime deps):
 python -m signal_buffer.http_server --port 8765
 ```
 
+Open [http://127.0.0.1:8765/](http://127.0.0.1:8765/) for the interactive UI: two-loop map,
+live buffer playground, and guardrails explorer backed by the real Python modules.
+
 ## Layout
 
 ```
